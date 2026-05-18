@@ -10,7 +10,6 @@ OrderFlow consists of two independent applications:
 
 # 1. OrderApi (REST API)
 A .NET Web API responsible for:
-
 - Accepting new orders via HTTP POST
 - Serializing the order payload
 - Publishing messages to an Amazon SQS queue
@@ -18,7 +17,6 @@ A .NET Web API responsible for:
 
 # 2. OrderProcessor (Worker Service)
 A background worker that:
-
 - Continuously polls the SQS queue
 - Receives and logs order messages
 - Processes each order
@@ -27,7 +25,6 @@ A background worker that:
 
 # 3. Amazon SQS (Message Queue)
 Used as the communication layer between the API and the worker:
-
 - Ensures reliable message delivery
 - Decouples services
 - Enables horizontal scaling
@@ -42,20 +39,8 @@ Used as the communication layer between the API and the worker:
 - Swagger / OpenAPI
 - Dependency Injection
 - Asynchronous Messaging
-==========================================================
-# Solution Structure
-OrderFlow.sln
- ├── OrderApi
- │    ├── Controllers
- │    ├── Models
- │    └── Program.cs
- │
- └── OrderProcessor
-      ├── Worker.cs
-      └── Program.cs
-===========================================================
-# End-to-End Flow
 
+# End-to-End Flow
 - Client sends a POST request to /orders
 - OrderApi publishes the order to SQS
 - OrderProcessor polls SQS
